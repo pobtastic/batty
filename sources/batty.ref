@@ -1,3 +1,5 @@
+; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+
 ;
 ; SkoolKit ref file for Batty
 ;
@@ -14,7 +16,7 @@ GameDir=batty
 [Game]
 Game=Batty
 Logo=#SCR$01,$03,$00,$1C,$09,$4000,$5800(/images/logo)
-Copyright=&copy; 1987 Elite Systems &copy; 2023 ArcadeGeek LTD.
+Copyright=&copy; 1987 Elite Systems<br />&copy; 2026 ArcadeGeek LTD.
 Repository=https://github.com/pobtastic/batty/
 LinkInternalOperands=1
 AddressAnchor={address#IF({base}==16)(:04x)}

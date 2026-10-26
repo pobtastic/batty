@@ -1,4 +1,4 @@
-; Copyright Elite Systems 1987, 2023 ArcadeGeek LTD.
+; Copyright Elite Systems 1987, 2026 ArcadeGeek LTD.
 ; NOTE: Disassembly is Work-In-Progress.
 ; Label naming is loosely based on Action_ActionName_SubAction e.g. Print_HighScore_Loop.
 
@@ -8,6 +8,10 @@ D $4000 #UDGTABLE { =h Batty Loading Screen. } { #SCR$02(loading) } UDGTABLE#
 @ $4000 label=Loading
   $4000,$1800,$20 Pixels
   $5800,$0300,$20 Attributes
+
+g $5CD9
+
+g $5CDC
 
 b $6000
 
@@ -61,6 +65,93 @@ c $684B
   $6850,$03 Jump to #R$B9B1.
 
 c $6853
+  $6853,$04 #REGix=#R$68D7.
+N $6857 Fetch the source address.
+  $6857,$03 #REGl=*#REGix+#N$00.
+  $685A,$03 #REGh=*#REGix+#N$01.
+N $685D Check for the terminator.
+  $685D,$03 Return if #REGhl is zero.
+  $6860,$03 #REGc=*#REGix+#N$02.
+  $6863,$02 Shift #REGc right.
+N $6865 Fetch the destination address.
+  $6865,$03 #REGe=*#REGix+#N$03.
+  $6868,$03 #REGd=*#REGix+#N$04.
+  $686B,$02 #REGa=#N$01.
+  $686D,$03 Write #REGa to *#R$68A4(#N$68A5).
+  $6870,$02 Shift #REGc right.
+  $6872,$01 Stash #REGbc on the stack.
+  $6873,$03 Call #R$688B is lower.
+  $6876,$01 Restore #REGbc from the stack.
+  $6877,$01 #REGa=#REGc.
+  $6878,$03 Jump to #R$6884 if #REGa is zero.
+  $687B,$03 #REGa=*#R$68A4(#N$68A5).
+  $687E,$01 Increment #REGa by one.
+  $687F,$03 Write #REGa to *#R$68A4(#N$68A5).
+  $6882,$02 Jump to #R$6870.
+  $6884,$03 #REGde=#N($0005,$04,$04).
+  $6887,$02 #REGix+=#REGde.
+  $6889,$02 Jump to #R$6857.
+  $688B,$01 Stash #REGhl on the stack.
+  $688C,$01 #REGa=*#REGhl.
+  $688D,$03 Write #REGa to *#R$6899(#N$689A).
+  $6890,$01 Increment #REGa by one.
+  $6891,$01 Write #REGa to *#REGde.
+  $6892,$01 Increment #REGhl by one.
+  $6893,$01 Increment #REGde by one.
+  $6894,$01 #REGa=*#REGhl.
+  $6895,$01 Write #REGa to *#REGde.
+  $6896,$01 Increment #REGhl by one.
+  $6897,$01 Increment #REGde by one.
+  $6898,$01 Exchange the #REGaf register with the shadow #REGaf register.
+  $6899,$02 #REGb=#N$00.
+  $689B,$02 Stash #REGbc and #REGde on the stack.
+  $689D,$01 #REGa=*#REGhl.
+  $689E,$01 Increment #REGhl by one.
+  $689F,$01 #REGe=*#REGhl.
+  $68A0,$01 Increment #REGhl by one.
+  $68A1,$02 #REGd=#N$00.
+  $68A3,$01 #REGc=#REGd.
+  $68A4,$02 #REGb=#N$00.
+  $68A6,$02 Shift #REGe right.
+  $68A8,$02 Rotate #REGd right.
+  $68AA,$02 Shift #REGa right.
+  $68AC,$02 Rotate #REGc right.
+  $68AE,$02 Decrease counter by one and loop back to #R$68A6 until counter is zero.
+  $68B0,$01 #REGb=#REGa.
+  $68B1,$01 #REGa=#REGd.
+  $68B2,$03 Write #REGa to *#R$68C8(#N$68C9).
+  $68B5,$01 #REGa=#REGe.
+  $68B6,$03 Write #REGa to *#R$68BF(#N$68C0).
+  $68B9,$01 Restore #REGde from the stack.
+  $68BA,$01 #REGa=*#REGde.
+  $68BB,$01 Set the bits from #REGb.
+  $68BC,$01 Write #REGa to *#REGde.
+  $68BD,$01 Increment #REGde by one.
+  $68BE,$01 #REGa=*#REGde.
+  $68BF,$02,b$01 Set bits .
+  $68C1,$01 Write #REGa to *#REGde.
+  $68C2,$01 Increment #REGde by one.
+  $68C3,$01 #REGa=*#REGde.
+  $68C4,$01 Set the bits from #REGc.
+  $68C5,$01 Write #REGa to *#REGde.
+  $68C6,$01 Increment #REGde by one.
+  $68C7,$01 #REGa=*#REGde.
+  $68C8,$02,b$01 Set bits .
+  $68CA,$01 Write #REGa to *#REGde.
+  $68CB,$01 Decrease #REGde by one.
+  $68CC,$01 Restore #REGbc from the stack.
+  $68CD,$02 Decrease counter by one and loop back to #R$689B until counter is zero.
+  $68CF,$02 Increment #REGde by two.
+  $68D1,$01 Exchange the #REGaf register with the shadow #REGaf register.
+  $68D2,$01 Decrease #REGa by one.
+  $68D3,$02 Jump to #R$6898 until #REGa is zero.
+  $68D5,$01 Restore #REGhl from the stack.
+  $68D6,$01 Return.
+W $68D7 Source.
+B $68D9
+W $68DA Destination.
+L $68D7,$05,$04
+W $68EB,$02 Terminator.
 
 b $68ED Graphics: 1UP
 @ $68ED label=Graphics_1UP
@@ -119,7 +210,7 @@ b $6A15 Font
 L $6A15,$06,$2B
 
 b $6B17 Graphics: Unused
-N $6B17 #UDGARRAY$01,scale=$04,step=$01($6B19-$6B31-$01-$08)@$6B3B-$6B3E(unused)
+N $6B17 #UDGARRAY$01,scale=$04,step=$01($6B19-$6B31-$01-$08)[$6B3B-$6B3E](unused)
 N $6B17 Pixels:
   $6B17,$01 Width: #N(#PEEK(#PC)) byte(s).
   $6B18,$01 Height: #N(#PEEK(#PC)) pixel(s).
@@ -130,7 +221,7 @@ N $6B39 Attributes:
   $6B3B,$04 Attribute data.
 
 b $6B3F Graphics: Frame
-N $6B3F #UDGARRAY$01,scale=$04,step=$01($6B41-$6B59-$01-$08)@$6B63-$6B66(frame-left-01)
+N $6B3F #UDGARRAY$01,scale=$04,step=$01($6B41-$6B59-$01-$08)[$6B63-$6B66](frame-left-01)
 N $6B3F Pixels:
   $6B3F,$01 Width: #N(#PEEK(#PC)) byte(s).
   $6B40,$01 Height: #N(#PEEK(#PC)) pixel(s).
@@ -139,7 +230,7 @@ N $6B61 Attributes:
   $6B61,$01 Width: #N(#PEEK(#PC)) byte(s).
   $6B62,$01 Height: #N(#PEEK(#PC)) byte(s).
   $6B63,$04 Attribute data.
-N $6B67 #UDGARRAY$01,scale=$04,step=$01($6B69-$6B81-$01-$08)@$6B8B-$6B8E(frame-right-01)
+N $6B67 #UDGARRAY$01,scale=$04,step=$01($6B69-$6B81-$01-$08)[$6B8B-$6B8E](frame-right-01)
 N $6B67 Pixels:
   $6B67,$01 Width: #N(#PEEK(#PC)) byte(s).
   $6B68,$01 Height: #N(#PEEK(#PC)) pixel(s).
@@ -148,7 +239,7 @@ N $6B89 Attributes:
   $6B89,$01 Width: #N(#PEEK(#PC)) byte(s).
   $6B8A,$01 Height: #N(#PEEK(#PC)) byte(s).
   $6B8B,$04 Attribute data.
-N $6B8F #UDGARRAY$01,scale=$04,step=$01($6B91-$6BA1-$01-$08)@$6BAB-$6BAD(frame-left-02)
+N $6B8F #UDGARRAY$01,scale=$04,step=$01($6B91-$6BA1-$01-$08)[$6BAB-$6BAD](frame-left-02)
 N $6B8F Pixels:
   $6B8F,$01 Width: #N(#PEEK(#PC)) byte(s).
   $6B90,$01 Height: #N(#PEEK(#PC)) pixel(s).
@@ -157,7 +248,7 @@ N $6BA9 Attributes:
   $6BA9,$01 Width: #N(#PEEK(#PC)) byte(s).
   $6BAA,$01 Height: #N(#PEEK(#PC)) byte(s).
   $6BAB,$03 Attribute data.
-N $6BAE #UDGARRAY$01,scale=$04,step=$01($6BB0-$6BC0-$01-$08)@$6BCA-$6BCC(frame-right-02)
+N $6BAE #UDGARRAY$01,scale=$04,step=$01($6BB0-$6BC0-$01-$08)[$6BCA-$6BCC](frame-right-02)
 N $6BAE Pixels:
   $6BAE,$01 Width: #N(#PEEK(#PC)) byte(s).
   $6BAF,$01 Height: #N(#PEEK(#PC)) pixel(s).
@@ -166,7 +257,7 @@ N $6BC8 Attributes:
   $6BC8,$01 Width: #N(#PEEK(#PC)) byte(s).
   $6BC9,$01 Height: #N(#PEEK(#PC)) byte(s).
   $6BCA,$03 Attribute data.
-N $6BCD #UDGARRAY$04,scale=$04,step=$04($6BCF-$6BE7-$01-$20)@$6BF1-$6BF4(frame-top-left)
+N $6BCD #UDGARRAY$04,scale=$04,step=$04($6BCF-$6BE7-$01-$20)[$6BF1-$6BF4](frame-top-left)
 N $6BCD Pixels:
   $6BCD,$01 Width: #N(#PEEK(#PC)) byte(s).
   $6BCE,$01 Height: #N(#PEEK(#PC)) pixel(s).
@@ -175,7 +266,7 @@ N $6BEF Attributes:
   $6BEF,$01 Width: #N(#PEEK(#PC)) byte(s).
   $6BF0,$01 Height: #N(#PEEK(#PC)) byte(s).
   $6BF1,$04 Attribute data.
-N $6BF5 #UDGARRAY$04,scale=$04,step=$04($6BF7-$6C0F-$01-$20)@$6C19-$6C1C(frame-top-01)
+N $6BF5 #UDGARRAY$04,scale=$04,step=$04($6BF7-$6C0F-$01-$20)[$6C19-$6C1C](frame-top-01)
 N $6BF5 Pixels:
   $6BF5,$01 Width: #N(#PEEK(#PC)) byte(s).
   $6BF6,$01 Height: #N(#PEEK(#PC)) pixel(s).
@@ -184,7 +275,7 @@ N $6C17 Attributes:
   $6C17,$01 Width: #N(#PEEK(#PC)) byte(s).
   $6C18,$01 Height: #N(#PEEK(#PC)) byte(s).
   $6C19,$04 Attribute data.
-N $6C1D #UDGARRAY$04,scale=$04,step=$04($6C1F-$6C37-$01-$20)@$6C41-$6C44(frame-top-02)
+N $6C1D #UDGARRAY$04,scale=$04,step=$04($6C1F-$6C37-$01-$20)[$6C41-$6C44](frame-top-02)
 N $6C1D Pixels:
   $6C1D,$01 Width: #N(#PEEK(#PC)) byte(s).
   $6C1E,$01 Height: #N(#PEEK(#PC)) pixel(s).
@@ -193,7 +284,7 @@ N $6C3F Attributes:
   $6C3F,$01 Width: #N(#PEEK(#PC)) byte(s).
   $6C40,$01 Height: #N(#PEEK(#PC)) byte(s).
   $6C41,$04 Attribute data.
-N $6C45 #UDGARRAY$04,scale=$04,step=$04($6C47-$6C5F-$01-$20)@$6C69-$6C6C(frame-top-03)
+N $6C45 #UDGARRAY$04,scale=$04,step=$04($6C47-$6C5F-$01-$20)[$6C69-$6C6C](frame-top-03)
 N $6C45 Pixels:
   $6C45,$01 Width: #N(#PEEK(#PC)) byte(s).
   $6C46,$01 Height: #N(#PEEK(#PC)) pixel(s).
@@ -202,7 +293,7 @@ N $6C67 Attributes:
   $6C67,$01 Width: #N(#PEEK(#PC)) byte(s).
   $6C68,$01 Height: #N(#PEEK(#PC)) byte(s).
   $6C69,$04 Attribute data.
-N $6C6D #UDGARRAY$04,scale=$04,step=$04($6C6F-$6C87-$01-$20)@$6C91-$6C94(frame-top-04)
+N $6C6D #UDGARRAY$04,scale=$04,step=$04($6C6F-$6C87-$01-$20)[$6C91-$6C94](frame-top-04)
 N $6C6D Pixels:
   $6C6D,$01 Width: #N(#PEEK(#PC)) byte(s).
   $6C6E,$01 Height: #N(#PEEK(#PC)) pixel(s).
@@ -211,7 +302,7 @@ N $6C8F Attributes:
   $6C8F,$01 Width: #N(#PEEK(#PC)) byte(s).
   $6C90,$01 Height: #N(#PEEK(#PC)) byte(s).
   $6C91,$04 Attribute data.
-N $6C95 #UDGARRAY$04,scale=$04,step=$04($6C97-$6CB3-$01-$20)@$6CB9-$6CBC(frame-top-right)
+N $6C95 #UDGARRAY$04,scale=$04,step=$04($6C97-$6CB3-$01-$20)[$6CB9-$6CBC](frame-top-right)
 N $6C95 Pixels:
   $6C95,$01 Width: #N(#PEEK(#PC)) byte(s).
   $6C96,$01 Height: #N(#PEEK(#PC)) pixel(s).
@@ -252,7 +343,8 @@ L $6CDB,$B4,$0F,$01
 
 b $7767
 
-b $7796
+w $7796
+@ $7796 label=Table_Sprites
 
 w $77BE
   $77BE,$12
@@ -365,20 +457,108 @@ N $7B16 Pixels:
 
 b $7B48 Graphics:
 @ $7B48 label=Graphics_Empty_1
+N $7B48 #UDGTABLE(default,centre,centre)
+. { =h Mask | #UDGARRAY$03,attr=$47,scale=$04,step=$06($7B4A-$7B8C-$02-$30){$00,$00,$00,$30}(aaaa1-mask) }
+. { =h Graphic | #UDGARRAY$03,attr=$47,scale=$04,step=$06($7B4B-$7B8D-$02-$30){$00,$00,$00,$30}(aaaa1) }
+. UDGTABLE#
+N $7B48 Pixels:
+  $7B48,$01 Width: #N(#PEEK(#PC)) byte(s).
+  $7B49,$01 Height: #N(#PEEK(#PC)) pixel(s).
+  $7B4A,$48,$06 Graphic data, arranged as:
+. #UDGTABLE(default)
+. { #UDGARRAY$06,attr=$47,scale=$04,step=$06($7B4A-$7B8C-$01-$30){$00,$00,$00,$30}(aaaa1-full) }
+. UDGTABLE#
 N $7B92 Graphics:
 @ $7B92 label=Graphics_Empty_2
+N $7B92 #UDGTABLE(default,centre,centre)
+. { =h Mask | #UDGARRAY$03,attr=$47,scale=$04,step=$06($7B94-$7BD6-$02-$30){$00,$00,$00,$30}(aaaa2-mask) }
+. { =h Graphic | #UDGARRAY$03,attr=$47,scale=$04,step=$06($7B95-$7BD7-$02-$30){$00,$00,$00,$30}(aaaa2) }
+. UDGTABLE#
+N $7B92 Pixels:
+  $7B92,$01 Width: #N(#PEEK(#PC)) byte(s).
+  $7B93,$01 Height: #N(#PEEK(#PC)) pixel(s).
+  $7B94,$48,$06 Graphic data, arranged as:
+. #UDGTABLE(default)
+. { #UDGARRAY$06,attr=$47,scale=$04,step=$06($7B94-$7BD6-$01-$30){$00,$00,$00,$30}(aaaa2-full) }
+. UDGTABLE#
 N $7BDC Graphics:
 @ $7BDC label=Graphics_Empty_3
+N $7BDC #UDGTABLE(default,centre,centre)
+. { =h Mask | #UDGARRAY$03,attr=$47,scale=$04,step=$06($7BDE-$7C20-$02-$30){$00,$00,$00,$30}(aaaa3-mask) }
+. { =h Graphic | #UDGARRAY$03,attr=$47,scale=$04,step=$06($7BDF-$7C21-$02-$30){$00,$00,$00,$30}(aaaa3) }
+. UDGTABLE#
+N $7BDC Pixels:
+  $7BDC,$01 Width: #N(#PEEK(#PC)) byte(s).
+  $7BDD,$01 Height: #N(#PEEK(#PC)) pixel(s).
+  $7BDE,$48,$06 Graphic data, arranged as:
+. #UDGTABLE(default)
+. { #UDGARRAY$06,attr=$47,scale=$04,step=$06($7BDE-$7C20-$01-$30){$00,$00,$00,$30}(aaaa3-full) }
+. UDGTABLE#
 N $7C26 Graphics:
 @ $7C26 label=Graphics_Empty_4
+N $7C26 #UDGTABLE(default,centre,centre)
+. { =h Mask | #UDGARRAY$03,attr=$47,scale=$04,step=$06($7C28-$7C6A-$02-$30){$00,$00,$00,$30}(aaaa4-mask) }
+. { =h Graphic | #UDGARRAY$03,attr=$47,scale=$04,step=$06($7C29-$7C6B-$02-$30){$00,$00,$00,$30}(aaaa4) }
+. UDGTABLE#
+N $7C26 Pixels:
+  $7C26,$01 Width: #N(#PEEK(#PC)) byte(s).
+  $7C27,$01 Height: #N(#PEEK(#PC)) pixel(s).
+  $7C28,$48,$06 Graphic data, arranged as:
+. #UDGTABLE(default)
+. { #UDGARRAY$06,attr=$47,scale=$04,step=$06($7C28-$7C6A-$01-$30){$00,$00,$00,$30}(aaaa4-full) }
+. UDGTABLE#
 N $7C70 Graphics:
 @ $7C70 label=Graphics_Empty_5
+N $7C70 #UDGTABLE(default,centre,centre)
+. { =h Mask | #UDGARRAY$03,attr=$47,scale=$04,step=$06($7C72-$7CB4-$02-$30){$00,$00,$00,$30}(aaaa5-mask) }
+. { =h Graphic | #UDGARRAY$03,attr=$47,scale=$04,step=$06($7C73-$7CB5-$02-$30){$00,$00,$00,$30}(aaaa5) }
+. UDGTABLE#
+N $7C70 Pixels:
+  $7C70,$01 Width: #N(#PEEK(#PC)) byte(s).
+  $7C71,$01 Height: #N(#PEEK(#PC)) pixel(s).
+  $7C72,$48,$06 Graphic data, arranged as:
+. #UDGTABLE(default)
+. { #UDGARRAY$06,attr=$47,scale=$04,step=$06($7C72-$7CB4-$01-$30){$00,$00,$00,$30}(aaaa5-full) }
+. UDGTABLE#
 N $7CBA Graphics:
 @ $7CBA label=Graphics_Empty_6
+N $7CBA #UDGTABLE(default,centre,centre)
+. { =h Mask | #UDGARRAY$03,attr=$47,scale=$04,step=$06($7CBC-$7CFE-$02-$30){$00,$00,$00,$30}(aaaa6-mask) }
+. { =h Graphic | #UDGARRAY$03,attr=$47,scale=$04,step=$06($7CBD-$7CFF-$02-$30){$00,$00,$00,$30}(aaaa6) }
+. UDGTABLE#
+N $7CBA Pixels:
+  $7CBA,$01 Width: #N(#PEEK(#PC)) byte(s).
+  $7CBB,$01 Height: #N(#PEEK(#PC)) pixel(s).
+  $7CBC,$48,$06 Graphic data, arranged as:
+. #UDGTABLE(default)
+. { #UDGARRAY$06,attr=$47,scale=$04,step=$06($7CBC-$7CFE-$01-$30){$00,$00,$00,$30}(aaaa6-full) }
+. UDGTABLE#
 N $7D04 Graphics:
 @ $7D04 label=Graphics_Empty_7
+N $7D04 #UDGTABLE(default,centre,centre)
+. { =h Mask | #UDGARRAY$03,attr=$47,scale=$04,step=$06($7D06-$7D48-$02-$30){$00,$00,$00,$30}(aaaa7-mask) }
+. { =h Graphic | #UDGARRAY$03,attr=$47,scale=$04,step=$06($7D07-$7D49-$02-$30){$00,$00,$00,$30}(aaaa7) }
+. UDGTABLE#
+N $7D04 Pixels:
+  $7D04,$01 Width: #N(#PEEK(#PC)) byte(s).
+  $7D05,$01 Height: #N(#PEEK(#PC)) pixel(s).
+  $7D06,$48,$06 Graphic data, arranged as:
+. #UDGTABLE(default)
+. { #UDGARRAY$06,attr=$47,scale=$04,step=$06($7D06-$7D48-$01-$30){$00,$00,$00,$30}(aaaa7-full) }
+. UDGTABLE#
 
 b $7D4E Graphics:
+D $7D4E #UDGTABLE(default,centre,centre)
+. { =h Mask | #UDGARRAY$05,attr=$47,scale=$04,step=$0A($7D50-$7DC8-$02-$50){$00,$00,$00,$34}(aaaa8-mask) }
+. { =h Graphic | #UDGARRAY$05,attr=$47,scale=$04,step=$0A($7D51-$7DC9-$02-$50){$00,$00,$00,$34}(aaaa8) }
+. UDGTABLE#
+N $7D4E Pixels:
+  $7D4E,$01 Width: #N(#PEEK(#PC)) byte(s).
+  $7D4F,$01 Height: #N(#PEEK(#PC)) pixel(s).
+  $7D50,$82,$0A Graphic data, arranged as:
+. #UDGTABLE(default)
+. { #UDGARRAY$0A,attr=$47,scale=$04,step=$0A($7D50-$7DC8-$01-$50){$00,$00,$00,$34}(aaaa8-full) }
+. UDGTABLE#
 
 b $7DD2 Graphics: Bullet
 @ $7DD2 label=Graphics_Bullet1
@@ -945,7 +1125,9 @@ w $8D46
 
 b $8D48
 
-c $8D4C
+b $8D49
+
+b $8D4C
 
 g $8DB7
 B $8DB7
@@ -961,7 +1143,7 @@ b $8E26
 c $8E72
 
 b $8EE8 Graphics: Background 1
-N $8EE8 #UDGARRAY$02,scale=$04,step=$02($8EEA-$8F08-$01-$10)@$8F0C-$8F0F(background-01)
+N $8EE8 #UDGARRAY$02,scale=$04,step=$02($8EEA-$8F08-$01-$10)[$8F0C-$8F0F](background-01)
 N $8EE8 Pixels:
   $8EE8,$01 Width: #N(#PEEK(#PC)) byte(s).
   $8EE9,$01 Height: #N(#PEEK(#PC)) pixel(s).
@@ -972,7 +1154,7 @@ N $8F0A Attributes:
   $8F0C,$04,$02 Attribute data.
 
 b $8F10 Graphics: Background 2
-N $8F10 #UDGARRAY$02,scale=$04,step=$02($8F12-$8F30-$01-$10)@$8F34-$8F37(background-02)
+N $8F10 #UDGARRAY$02,scale=$04,step=$02($8F12-$8F30-$01-$10)[$8F34-$8F37](background-02)
 N $8F10 Pixels:
   $8F10,$01 Width: #N(#PEEK(#PC)) byte(s).
   $8F11,$01 Height: #N(#PEEK(#PC)) pixel(s).
@@ -983,7 +1165,7 @@ N $8F32 Attributes:
   $8F34,$04,$02 Attribute data.
 
 b $8F38 Graphics: Background 3
-N $8F38 #UDGARRAY$02,scale=$04,step=$02($8F3A-$8F58-$01-$10)@$8F5C-$8F5F(background-03)
+N $8F38 #UDGARRAY$02,scale=$04,step=$02($8F3A-$8F58-$01-$10)[$8F5C-$8F5F](background-03)
 N $8F38 Pixels:
   $8F38,$01 Width: #N(#PEEK(#PC)) byte(s).
   $8F39,$01 Height: #N(#PEEK(#PC)) pixel(s).
@@ -1603,6 +1785,12 @@ c $965D
 
 c $974A
 
+c $9EAA
+
+c $AD8F
+
+b $AEEC
+
 b $AEFF Graphics: Bricks
 N $AEFF #UDGARRAY$02,scale=$04,step=$02((#PC)-(#PC+$08)-$01-$10)(brick-01)
 N $AEFF Pixels:
@@ -1660,31 +1848,101 @@ c $B61C
 c $B643
 
 c $B66A
+N $B66A Self-modifying code.
+  $B66A,$03 Write #REGhl to *#R$B678(#N$B679).
+  $B66D,$04 #REGix=#R$9AD0.
+  $B671,$02 #REGb=#N$0B (counter).
+  $B673,$01 Stash #REGbc on the stack.
+  $B674,$03 #REGa=*#REGix+#N$00.
+  $B677,$01 #REGa+=#REGa.
+N $B678 Modified from #R$B66A.
+  $B678,$03 Call #R$B678 not zero.
+  $B67B,$05 #REGix+=#N($0016,$04,$04).
+  $B680,$01 Restore #REGbc from the stack.
+  $B681,$02 Decrease counter by one and loop back to #R$B673 until counter is zero.
+  $B683,$01 Return.
 
 c $B684
+  $B684,$03 #REGl=*#REGix+#N$02.
+  $B687,$03 #REGh=*#REGix+#N$04.
+  $B68A,$03 Call #R$C03D.
+  $B68D,$03 Write #REGh to *#REGix+#N$0A.
+  $B690,$03 Write #REGl to *#REGix+#N$0B.
+  $B693,$01 Return.
 
 c $B694
 
 c $B717
 
+B $B73F
+
 c $B765
+  $B765,$04 Write #N$00 to #R$B73F.
+  $B769,$04 #REGix=#R$AF6F.
+  $B76D,$04 #REGiy=*#R$B793.
+
+  $B776,$03 Call #R$AD8F.
+  $B779,$03 #REGde=#R$AF3F.
+  $B782,$01 Reset flags.
+  $B783,$02 #REGhl-=#REGde.
+
+  $B788,$04 Decrease #REGix by two.
+
+  $B792,$01 Return.
+
+g $B793
+W $B793,$02
+
+c $B795
+
+w $B7AA
+
+w $B7B6
+
+w $B7C8
+
+w $B7DC
 
 g $B7E5 Game Mode
 @ $B7E5 label=GameMode
 B $B7E5,$01
 
 b $B7E7
+
+g $B7E8 1UP Lives
+@ $B7E8 label=1UP_Lives
+B $B7E8,$01
+
+g $B7E9 Number Bricks
+@ $B7E9 label=Number_Bricks
+B $B7E9,$01
+
+g $B7EA 1UP Level
+@ $B7EA label=1UP_Level
+B $B7EA,$01
+
 b $B7EB
-b $B7EE
+
+g $B7EC 1UP Score
+@ $B7EC label=1UP_Score
+B $B7EC,$03,$01
+
 b $B7EF
+b $B7F0
 b $B7F6
 b $B7F7
 
 c $B7F8
 
+c $B842
+
 c $B8B9
 
+c $B8D7
+
 c $B8E6
+
+b $B974
 
 t $B989 Messaging: Kinnock Couldn't Run
 @ $B989 label=Messaging_Kinnock
@@ -1703,6 +1961,162 @@ B $B9A4 "#FOR($00,{length}-$01)(n,#PRINT(#PEEK(#PC+n)))".
 
 c $B9B1 Start Game
 @ $B9B1 label=StartGame
+  $B9B1,$04 Write #REGiy to *#R$B793.
+  $B9B5,$03 #REGhl=#N$1510.
+  $B9B8,$03 Call #R$C03D.
+  $B9BB,$03 Write #REGhl to *#R$B7A6.
+  $B9BE,$03 #REGhl=#N$15C0.
+  $B9C1,$03 Call #R$C03D.
+  $B9C4,$03 Write #REGhl to *#R$B7C8.
+  $B9C7,$03 #REGhl=#N$1568.
+  $B9CA,$03 Call #R$C03D.
+  $B9CD,$03 Write #REGhl to *#R$B7B6.
+  $B9D0,$03 #REGde=#R$6000.
+  $B9D3,$03 #REGhl=#R$9AD0.
+  $B9D6,$02 #REGa=#N$0B.
+  $B9D8,$03 #REGbc=#N($0016,$04,$04).
+  $B9DB,$02 LDIR.
+  $B9DD,$01 Decrease #REGa by one.
+  $B9DE,$02 Jump to #R$B9D8 until #REGa is zero.
+  $B9E0,$03 #REGhl=#R$5CD8.
+  $B9E3,$02 #REGb=#N$01.
+  $B9E5,$03 Call #R$8EDA.
+  $B9E8,$03 #REGa=*#R$B7A6.
+  $B9EB,$02,b$01 Keep only bits 0-4.
+  $B9ED,$05 Call #R$BE30 if #REGa is not equal to #N$02.
+  $B9F2,$03 Call #R$93F8.
+  $B9F5,$03 #REGhl=#N($0000,$04,$04).
+  $B9F8,$03 Write #REGhl to *#R$B7EC.
+  $B9FB,$03 Write #REGhl to *#R$B7ED.
+  $B9FE,$03 Write #REGhl to *#R$B7AA.
+  $BA01,$03 Write #REGhl to *#R$B7AC.
+  $BA04,$03 Write #REGhl to *#R$B7AE.
+  $BA07,$03 Write #REGhl to *#R$B7CC.
+  $BA0A,$03 Write #REGhl to *#R$B7CE.
+  $BA0D,$03 Write #REGhl to *#R$B7D0.
+  $BA10,$05 Write #N$03 to *#R$B7E8.
+  $BA15,$05 Write #N$C0 to *#R$B842.
+  $BA1A,$01 Reset the bits from #REGa.
+  $BA1B,$03 Write #REGa to *#R$B7EA.
+  $BA1E,$03 Write #REGa to *#R$B7EB.
+  $BA21,$03 Write #REGa to *#R$B7E6.
+  $BA24,$03 Call #R$BE54.
+  $BA27,$03 #REGde=#R$6100.
+  $BA2A,$03 #REGhl=*#R$9789.
+  $BA2D,$03 #REGbc=#N($00B4,$04,$04).
+  $BA30,$02 LDIR.
+  $BA32,$03 #REGde=#R$B7F0.
+  $BA35,$03 #REGhl=#R$B7E8.
+  $BA38,$03 #REGbc=#N($0007,$04,$04).
+  $BA3B,$02 LDIR.
+  $BA3D,$06 Jump to #R$BA46 if *#R$B7E5 is not zero.
+  $BA43,$03 Write #REGa to *#R$B7F0.
+  $BA46,$03 Call #R$97AD.
+  $BA49,$03 Call #R$97BC.
+  $BA4C,$03 Call #R$9776.
+  $BA4F,$03 Call #R$BE8B.
+  $BA52,$03 Call #R$B7F8.
+  $BA55,$03 Call #R$97AD.
+  $BA58,$03 Call #R$B974.
+  $BA5B,$03 Call #R$BDCF.
+  $BA5E,$03 Call #R$BDF6.
+  $BA61,$03 Call #R$B795.
+  $BA64,$03 Call #R$8F60.
+  $BA67,$02 #REGb=#N$04.
+  $BA69,$03 Call #R$B7DC.
+  $BA6C,$03 Call #R$B765.
+  $BA6F,$03 #REGhl=#R$8158.
+  $BA72,$03 #REGbc=#N($0A28,$04,$04).
+  $BA75,$03 Call #R$9CF4.
+  $BA78,$03 #REGhl=#R$D90B.
+  $BA7B,$03 #REGde=#N$5A0B (attribute buffer location).
+  $BA7E,$03 #REGbc=#N($008B,$04,$04).
+  $BA81,$02 LDIR.
+  $BA83,$08 Call #R$8E72 if *#R$8D49 is equal to #N$99.
+  $BA8B,$01 Reset the bits from #REGa.
+  $BA8C,$03 Write #REGa to *#R$5CDC.
+  $BA8F,$03 Call #R$A161.
+  $BA92,$03 #REGhl=*#R$8D46.
+  $BA95,$01 Increment #REGhl by one.
+  $BA96,$03 Write #REGhl to *#R$8D46.
+  $BA99,$03 Call #R$9EAA.
+  $BA9C,$03 Call #R$8EB4.
+  $BA9F,$04 #REGix=#R$9B54.
+  $BAA3,$03 Call #R$9F64.
+  $BAA6,$07 Jump to #R$BADC if *#R$B7E5 is not equal to #N$02.
+  $BAAD,$03 Call #R$A66C.
+  $BAB0,$03 #REGa=*#R$8ED9.
+  $BAB3,$01 Stash #REGaf on the stack.
+  $BAB4,$03 #REGa=*#R$B7F7.
+  $BAB7,$03 Call #R$A19E.
+  $BABA,$03 #REGa=*#R$8ED9.
+  $BABD,$03 Write #REGa to *#R$B972.
+  $BAC0,$04 #REGix=#R$9B3E.
+  $BAC4,$03 Call #R$9F64.
+  $BAC7,$01 Restore #REGaf from the stack.
+  $BAC8,$03 Write #REGa to *#R$8ED9.
+  $BACB,$04 #REGix=#R$9B54.
+  $BACF,$03 Call #R$ACCE.
+  $BAD2,$04 #REGix=#R$9B3E.
+  $BAD6,$03 Call #R$ACAD.
+  $BAD9,$03 Call #R$A66C.
+  $BADC,$03 #REGhl=#R$9F54.
+  $BADF,$03 Call #R$B66A.
+  $BAE2,$03 #REGhl=#R$B684.
+  $BAE5,$03 Call #R$B66A.
+  $BAE8,$03 Call #R$B694.
+  $BAEB,$02 Jump to #R$BAF4.
+  $BAED,$03 #REGa=*#R$9BAC.
+  $BAF0,$01 Set flags.
+  $BAF1,$03 Jump to #R$BB6A if {} is not zero.
+  $BAF4,$03 #REGa=*#R$5CD9.
+  $BAF7,$01 Set flags.
+  $BAF8,$03 Jump to #R$BC10 if {} is zero.
+  $BAFB,$03 #REGa=*#R$B7E9.
+  $BAFE,$01 Set flags.
+  $BAFF,$03 Jump to #R$BC10 if {} is zero.
+  $BB02,$03 Call #R$97DE.
+  $BB05,$03 #REGhl=#R$9910.
+  $BB08,$03 Call #R$B66A.
+  $BB0B,$03 Call #R$C077.
+  $BB0E,$02 Jump to #R$BB39 if {} is not zero.
+  $BB10,$03 #REGa=*#R$D000.
+  $BB13,$02 Compare #REGa with #N$04.
+  $BB15,$02 Jump to #R$BB22 if {} is zero.
+  $BB17,$02 Jump to #R$BB36 if {} is lower.
+  $BB19,$03 #REGa=*#R$5CD8.
+  $BB1C,$02 Compare #REGa with #N$23.
+  $BB1E,$02 Jump to #R$BB39 if {} is higher.
+  $BB20,$02 Jump to #R$BB36.
+  $BB22,$03 #REGa=*#R$9B60.
+  $BB25,$02 Compare #REGa with #N$1C.
+  $BB27,$02 Jump to #R$BB2F if {} is not zero.
+  $BB29,$03 #REGa=*#R$9B80.
+  $BB2C,$01 Set flags.
+  $BB2D,$02 Jump to #R$BB36 if {} is not zero.
+  $BB2F,$03 #REGa=*#R$5CDC.
+  $BB32,$02 Compare #REGa with #N$03.
+  $BB34,$02 Jump to #R$BB39 if {} is lower.
+  $BB36,$01 Enable interrupts.
+  $BB37,$01 Halt operation (suspend CPU until the next interrupt).
+  $BB38,$01 Disable interrupts.
+  $BB39,$04 #REGix=#R$9B54.
+  $BB3D,$03 Call #R$B8E6.
+  $BB40,$03 #REGa=*#R$B7E5.
+  $BB43,$02 Compare #REGa with #N$02.
+  $BB45,$02 Jump to #R$BB54 if {} is not zero.
+  $BB47,$03 Call #R$B8D7.
+  $BB4A,$04 #REGix=#R$9B3E.
+  $BB4E,$03 Call #R$B8E6.
+  $BB51,$03 Call #R$B8D7.
+  $BB54,$03 #REGhl=#R$9C25.
+  $BB57,$03 Call #R$B66A.
+  $BB5A,$03 #REGa=*#R$9C24.
+  $BB5D,$01 Set flags.
+  $BB5E,$03 Call #R$B717 not zero.
+  $BB61,$03 Call #R$987A.
+  $BB64,$03 Call #R$978B.
+  $BB67,$03 Jump to #R$BA83.
 
 t $BD99 Messaging: Game Over
 @ $BD99 label=Messaging_GameOver
@@ -1734,8 +2148,10 @@ b $BDCC
 
 c $BDCF
 
+c $8EDA
+
 b $C015
-N $C015 #UDGARRAY$02,scale=$04,step=$02($C017-$C02F-$01-$10)@$C039-$C03C(texture)
+N $C015 #UDGARRAY$02,scale=$04,step=$02($C017-$C02F-$01-$10)[$C039-$C03C](texture)
 N $C015 Pixels:
   $C015,$01 Width: #N(#PEEK(#PC)) byte(s).
   $C016,$01 Height: #N(#PEEK(#PC)) pixel(s).
@@ -1745,7 +2161,21 @@ N $C037 Attributes:
   $C038,$01 Height: #N(#PEEK(#PC)) byte(s).
   $C039,$04,$02 Attribute data.
 
-c $C03D
+c $C03D Calculate Screen Address
+@ $C03D label=ScreenAddress
+R $C03D HL Screen co-ordinates
+R $C03D O:HL Shadow buffer address
+  $C03D,$01 Store #REGl for later.
+N $C03E As one line is #N$20 bytes, this calculates the vertical co-ordinate.
+  $C03E,$03 Create an offset in #REGhl with #REGh.
+  $C041,$05 #REGhl*=#N$20.
+N $C046 Calculate the horizontal co-ordinate.
+  $C046,$06 Shift #REGa right three bits (#REGa//=#N$08).
+N $C04C #R$DA00(#N$DA00) is the shadow buffer.
+  $C04C,$01 #REGc=#REGa.
+  $C04D,$02 #REGb=#N$DA.
+  $C04F,$01 #REGhl+=#REGbc.
+  $C050,$01 Return.
 
 c $C051
 
@@ -1808,7 +2238,7 @@ w $C0DB Table: Sounds
 
 c $C0F3 Sounds: Normal Brick
 @ $C0F3 label=Sounds_Brick_Normal
-D $C0F3 #AUDIO(normal.wav)(#INCLUDE(NormalBrick))
+D $C0F3 #AUDIO0(normal.wav)(#INCLUDE(NormalBrick))
   $C0F3,$03 #REGde=#N($0844,$04,$04).
   $C0F6,$03 Call #R$C25C.
   $C0F9,$03 Decrease *#REGix+#N$01 by one.
@@ -1817,7 +2247,7 @@ D $C0F3 #AUDIO(normal.wav)(#INCLUDE(NormalBrick))
 
 c $C101 Sounds: Metal Brick
 @ $C101 label=Sounds_Brick_Metal
-D $C101 #AUDIO(metal.wav)(#INCLUDE(MetalBrick))
+D $C101 #AUDIO0(metal.wav)(#INCLUDE(MetalBrick))
   $C101,$02 #REGd=#N$18.
   $C103,$02 #REGe=#N$30.
   $C105,$03 Call #R$C25C.
@@ -1828,7 +2258,7 @@ D $C101 #AUDIO(metal.wav)(#INCLUDE(MetalBrick))
 
 c $C116 Sounds: Start Game
 @ $C116 label=Sounds_StartGame
-D $C116 #AUDIO(start.wav)(#INCLUDE(Start))
+D $C116 #AUDIO0(start.wav)(#INCLUDE(Start))
   $C116,$02 #REGc=#N$09.
   $C118,$02 #REGe=#N$14.
   $C11A,$03 Call #R$C122.
@@ -1915,6 +2345,7 @@ c $C17A
   $C18B,$01 Return.
 
 c $C18C
+D $C18C #AUDIO0(unknown3.wav)(#INCLUDE(Unknown3))
   $C18C,$02 #REGa=#N$18.
   $C18E,$02 #REGl=#N$01.
   $C190,$01 Exchange the #REGaf register with the shadow #REGaf register.
@@ -1999,6 +2430,7 @@ N $C225 Add #N$0B to *#REGix+#N$01.
 
 c $C235 Sounds: Shot
 @ $C235 label=Sounds_Shot
+D $C235 #AUDIO0(shot.wav)(#INCLUDE(Shot))
   $C235,$02 #REGc=#N$04.
   $C237,$02 #REGe=#N$0F.
   $C239,$03 Call #R$C122.
@@ -2006,6 +2438,7 @@ c $C235 Sounds: Shot
   $C240,$01 Return.
 
 c $C241
+D $C241 #AUDIO0(unknown2.wav)(#INCLUDE(Unknown2))
   $C241,$02 #REGe=#N$30.
   $C243,$02 #REGd=#N$0A.
   $C245,$03 Call #R$C263.
@@ -2046,7 +2479,15 @@ c $C263
 
 b $C26E
 
-b $F200
+b $D000
+
+b $D90B
+
+b $DA00 Shadow Buffer
+@ $DA00 label=ShadowBuffer
+
+b $F200 Byte Shift Table
+@ $F200 label=Table_ByteShifts
 
 c $FEB1 Game Entry Point
 @ $FEB1 label=GameEntryPoint

@@ -10,8 +10,11 @@ Batty.z80
 --tape-name "BATTY.TZX"
 --tape-sum b5bc4500b7a9c729cd9dea0dedccae07
 ; This is the real entrypoint but we want to let the game decrypt itself.
-; --start 0xFEB1
---start 0x6800
+;--start 0xFEB1
+; This is the first good point to enter but we let the game create shifts first.
+;--start 0x6800
+--start 0xB9B1
+
 --sim-load-config accelerator=speedlock
 
 ; Incorrect height for bird graphic frame 4.

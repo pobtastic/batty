@@ -1,27 +1,33 @@
-; Copyright 2023 Paul Maddern (paul@arcadegeek.co.uk)
+; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
 
 [Page:Sound]
 SectionPrefix=Audio
 
 [Audio:Start]
 
-#AUDIO(start.wav)(#INCLUDE(Start))
+#AUDIO0(start.wav)(#INCLUDE(Start))
 
 [Audio:Shot]
 
-#AUDIO(shot.wav)(#INCLUDE(Shot))
+#AUDIO0(shot.wav)(#INCLUDE(Shot))
 
 [Audio:Normal Brick]
 
-#AUDIO(normal.wav)(#INCLUDE(NormalBrick))
+#AUDIO0(normal.wav)(#INCLUDE(NormalBrick))
 
 [Audio:Metal Brick]
 
-#AUDIO(metal.wav)(#INCLUDE(MetalBrick))
+#AUDIO0(metal.wav)(#INCLUDE(MetalBrick))
 
 [Audio:Magnet]
 
-#AUDIO(magnet.wav)(#INCLUDE(Magnet))
+#AUDIO0(magnet.wav)(#INCLUDE(Magnet))
 
 [Audio:Unknown]
-#AUDIO(unknown.wav)(#INCLUDE(Unknown))
+#AUDIO0(unknown.wav)(#INCLUDE(Unknown))
+
+[Audio:Unknown2]
+#AUDIO0(unknown2.wav)(#INCLUDE(Unknown2))
+
+[Audio:Unknown3]
+#AUDIO0(unknown3.wav)(#INCLUDE(Unknown3))

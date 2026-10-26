@@ -1,27 +1,31 @@
-; Copyright 2023 Paul Maddern (paul@arcadegeek.co.uk)
+; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
 
 [Poke:Infinite Lives]
 <code>
-POKE #R$BD36(#N$BD38),#N$00
+  POKE #R$BD36(#N$BD38),#N$00
 </code>
 
 [Poke:Lives]
 <code>
-POKE #R$BA10(#N$BA11),<em>nn</em>
+  POKE #R$BA10(#N$BA11),<em>nn</em>
 </code>
 
-This alters the default value on this line.
-
+This alters the default value of #N$03 which would normally be written to
+#R$B7E8 on these lines:
 <table>
   <tbody>
     <tr>
-      <td class="address-1">#R$BA10</td>
+      <td class="address-1">#R$BA10(#N$BA10)</td>
       <td class="instruction">LD #REGa,#N$03</td>
+    </tr>
+    <tr>
+      <td class="address-1">#R$BA12(#N$BA12)</td>
+      <td class="instruction">LD (#R$B7E8(#N$B7E8)),#REGa</td>
     </tr>
   </tbody>
 </table>
 
 [Poke:Easter egg (at start)]
 <code>
-POKE #R$B973,#N$00
+  POKE #R$B973(#R$B973),#N$00
 </code>
