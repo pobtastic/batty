@@ -45,14 +45,17 @@ POKE <a href="../asm/B9B1.html#ba10">BA11</a>,<em>nn</em>
 </code>
 </div>
 <div class="paragraph">
-This alters the default value on this line.
-</div>
-<div class="paragraph">
+This alters the default value of 03 which would normally be written to
+<a href="../asm/B7E8.html">1UP_Lives</a> on these lines:
 <table>
 <tbody>
 <tr>
 <td class="address-1"><a href="../asm/B9B1.html#ba10">BA10</a></td>
 <td class="instruction">LD <span class="register">A</span>,03</td>
+</tr>
+<tr>
+<td class="address-1"><a href="../asm/B9B1.html#ba12">BA12</a></td>
+<td class="instruction">LD (<a href="../asm/B7E8.html">B7E8</a>),<span class="register">A</span></td>
 </tr>
 </tbody>
 </table>
@@ -63,14 +66,14 @@ This alters the default value on this line.
 <div class="box-title">Easter egg (at start)</div>
 <div class="paragraph">
 <code>
-POKE <a href="../asm/B8E6.html#b973">B973</a>,00
+POKE <a href="../asm/B8E6.html#b973"><a href="../asm/B8E6.html#b973">B973</a></a>,00
 </code>
 </div>
 </div>
 <footer>
 <div class="release"></div>
-<div class="copyright">&copy; 1987 Elite Systems &copy; 2023 ArcadeGeek LTD.</div>
-<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 9.0.</div>
+<div class="copyright">&copy; 1987 Elite Systems<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.1.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/batty/">Source code</a>.</div>
 <div><a href="../dec/reference/pokes.html">Switch to decimal</a>.</div>
 </footer>

@@ -45,64 +45,83 @@ Used by the routine at <a href="B9B1.html">StartGame</a>.
 </td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="b66a"></span>
+<div class="comments">
+<div class="paragraph">
+Self-modifying code.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="address-2"><span id="b66a"></span>B66A</td>
 <td class="instruction">LD ($B679),HL</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Write <span class="register">HL</span> to *<a href="B66A.html#b678">B679</a>.</td>
 </tr>
 <tr>
 <td class="address-1"><span id="b66d"></span>B66D</td>
 <td class="instruction">LD IX,$9AD0</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1"><span class="register">IX</span>=<a href="974A.html#9ad0">9AD0</a>.</td>
 </tr>
 <tr>
 <td class="address-1"><span id="b671"></span>B671</td>
 <td class="instruction">LD B,$0B</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1"><span class="register">B</span>=0B (counter).</td>
 </tr>
 <tr>
 <td class="address-2"><span id="b673"></span>B673</td>
 <td class="instruction">PUSH BC</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Stash <span class="register">BC</span> on the stack.</td>
 </tr>
 <tr>
 <td class="address-1"><span id="b674"></span>B674</td>
 <td class="instruction">LD A,(IX+$00)</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">IX</span>+00.</td>
 </tr>
 <tr>
 <td class="address-1"><span id="b677"></span>B677</td>
 <td class="instruction">ADD A,A</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1"><span class="register">A</span>+=<span class="register">A</span>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b678"></span>
+<div class="comments">
+<div class="paragraph">
+Modified from <a href="B66A.html">B66A</a>.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="address-2"><span id="b678"></span>B678</td>
 <td class="instruction">CALL NZ,<a href="B66A.html#b678">$B678</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Call <a href="B66A.html#b678">B678</a> not zero.</td>
 </tr>
 <tr>
 <td class="address-1"><span id="b67b"></span>B67B</td>
 <td class="instruction">LD DE,$0016</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="2"><span class="register">IX</span>+=0016.</td>
 </tr>
 <tr>
 <td class="address-1"><span id="b67e"></span>B67E</td>
 <td class="instruction">ADD IX,DE</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
 <td class="address-1"><span id="b680"></span>B680</td>
 <td class="instruction">POP BC</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Restore <span class="register">BC</span> from the stack.</td>
 </tr>
 <tr>
 <td class="address-1"><span id="b681"></span>B681</td>
 <td class="instruction">DJNZ <a href="B66A.html#b673">$B673</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="B66A.html#b673">B673</a> until counter is zero.</td>
 </tr>
 <tr>
 <td class="address-1"><span id="b683"></span>B683</td>
 <td class="instruction">RET</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Return.</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -118,8 +137,8 @@ Next: <a href="B684.html">B684</a>
 </table>
 <footer>
 <div class="release"></div>
-<div class="copyright">&copy; 1987 Elite Systems &copy; 2023 ArcadeGeek LTD.</div>
-<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 9.0.</div>
+<div class="copyright">&copy; 1987 Elite Systems<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.1.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/batty/">Source code</a>.</div>
 <div><a href="../dec/asm/46698.html">Switch to decimal</a>.</div>
 </footer>

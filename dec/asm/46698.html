@@ -45,64 +45,83 @@ Used by the routine at <a href="47537.html">StartGame</a>.
 </td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="46698"></span>
+<div class="comments">
+<div class="paragraph">
+Self-modifying code.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="address-2"><span id="46698"></span>46698</td>
 <td class="instruction">LD (46713),HL</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Write <span class="register">HL</span> to *<a href="46698.html#46712">46713</a>.</td>
 </tr>
 <tr>
 <td class="address-1"><span id="46701"></span>46701</td>
 <td class="instruction">LD IX,39632</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1"><span class="register">IX</span>=<a href="38730.html#39632">39632</a>.</td>
 </tr>
 <tr>
 <td class="address-1"><span id="46705"></span>46705</td>
 <td class="instruction">LD B,11</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1"><span class="register">B</span>=11 (counter).</td>
 </tr>
 <tr>
 <td class="address-2"><span id="46707"></span>46707</td>
 <td class="instruction">PUSH BC</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Stash <span class="register">BC</span> on the stack.</td>
 </tr>
 <tr>
 <td class="address-1"><span id="46708"></span>46708</td>
 <td class="instruction">LD A,(IX+0)</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">IX</span>+0.</td>
 </tr>
 <tr>
 <td class="address-1"><span id="46711"></span>46711</td>
 <td class="instruction">ADD A,A</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1"><span class="register">A</span>+=<span class="register">A</span>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46712"></span>
+<div class="comments">
+<div class="paragraph">
+Modified from <a href="46698.html">46698</a>.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="address-2"><span id="46712"></span>46712</td>
 <td class="instruction">CALL NZ,<a href="46698.html#46712">46712</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Call <a href="46698.html#46712">46712</a> not zero.</td>
 </tr>
 <tr>
 <td class="address-1"><span id="46715"></span>46715</td>
 <td class="instruction">LD DE,22</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="2"><span class="register">IX</span>+=0022.</td>
 </tr>
 <tr>
 <td class="address-1"><span id="46718"></span>46718</td>
 <td class="instruction">ADD IX,DE</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
 <td class="address-1"><span id="46720"></span>46720</td>
 <td class="instruction">POP BC</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Restore <span class="register">BC</span> from the stack.</td>
 </tr>
 <tr>
 <td class="address-1"><span id="46721"></span>46721</td>
 <td class="instruction">DJNZ <a href="46698.html#46707">46707</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="46698.html#46707">46707</a> until counter is zero.</td>
 </tr>
 <tr>
 <td class="address-1"><span id="46723"></span>46723</td>
 <td class="instruction">RET</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Return.</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -118,8 +137,8 @@ Next: <a href="46724.html">46724</a>
 </table>
 <footer>
 <div class="release"></div>
-<div class="copyright">&copy; 1987 Elite Systems &copy; 2023 ArcadeGeek LTD.</div>
-<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 9.0.</div>
+<div class="copyright">&copy; 1987 Elite Systems<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.1.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/batty/">Source code</a>.</div>
 <div><a href="../../asm/B66A.html">Switch to hexadecimal</a>.</div>
 </footer>
