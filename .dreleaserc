@@ -1,4 +1,5 @@
 # Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
 GAME=batty
-SRCFILES=$(echo batty.skool {analytics,bases,changelog,batty,pokes}.ref)
+SRCFILES=$(echo batty.skool {analytics,bases,changelog,batty,data,pokes,sound}.ref)
 SKOOL2BINOPTS="-i"
+WAVCONVERT="magnet.wav metal.wav normal.wav shot.wav start.wav unknown.wav unknown2.wav unknown3.wav"

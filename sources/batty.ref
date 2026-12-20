@@ -6,7 +6,7 @@
 ; To build the HTML disassembly, run these commands:
 ;   tap2sna.py @batty.t2s
 ;   sna2skool.py -H -c sources/batty.ctl Batty.z80 > sources/batty.skool
-;   skool2html.py -H sources/batty.skool -T dark
+;   skool2html.py -H sources/batty.skool -T dark -T wide -toOa
 
 [Config]
 Expand=#INCLUDE(Expand)
@@ -18,6 +18,9 @@ Game=Batty
 Logo=#SCR$01,$03,$00,$1C,$09,$4000,$5800(/images/logo)
 Copyright=&copy; 1987 Elite Systems<br />&copy; 2026 ArcadeGeek LTD.
 Repository=https://github.com/pobtastic/batty/
+Canonical=https://skoolkit.arcadegeek.co.uk/batty/
+GameIndexUrl=https://skoolkit.arcadegeek.co.uk/batty/
+OgImage=https://skoolkit.arcadegeek.co.uk/batty/images/logo.png
 LinkInternalOperands=1
 AddressAnchor={address#IF({base}==16)(:04x)}
 
